@@ -4,7 +4,7 @@
 
 - **Role:** Recurring secondary/anchor mother character for SFC English Shorts.
 - **Speaker ID:** `mama`
-- **Voice ID (ElevenLabs):** `<PEGAR_VOICE_ID_AQUI>`
+- **Voice ID (ElevenLabs):** `KUipzqwG252qsmbeeNHX`
 
 ## Visual Lock (Anti-Monochrome & Consistency)
 

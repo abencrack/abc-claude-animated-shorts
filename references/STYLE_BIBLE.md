@@ -40,4 +40,4 @@ Designed for practical English lessons (everyday vocabulary, natural phrases, wo
 
 - **2K Vertical Scale:** Always render 2K vertical (`1440×2560`, 30 fps) with `--scale 1.3333333333333333` (exact integer height).
 - **Windows Stability:** Run long Remotion renders as detached/independent PowerShell processes so they do not silently abort.
-- **Pipeline Order:** `bridge-stills.mjs` (0.5x approval stills) -> 2K render -> FFmpeg mux (`-map 0:v:0 -map 1:a:0`) -> `python scripts/short_qa.py` (no black/white/frozen frames or accidental silences) -> remove heavy temp folders (`remotion-webpack-bundle-*`, `puppeteer_dev_chrome_profile-*`).
+- **Pipeline Order:** `stills.mjs` (0.5x approval stills) -> 2K render -> FFmpeg mux (`-map 0:v:0 -map 1:a:0`) -> `python scripts/short_qa.py` (no black/white/frozen frames or accidental silences) -> remove heavy temp folders (`remotion-webpack-bundle-*`, `puppeteer_dev_chrome_profile-*`).

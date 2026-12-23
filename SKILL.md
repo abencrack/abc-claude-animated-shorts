@@ -10,6 +10,27 @@ Vertical 9:16 educational Shorts (1080x1920 or 1440x2560, 30 fps, ~30-45 s) for 
 - Skill folder: `~/.claude/skills/sfc-english-short/`
 - Working projects: `C:\SFCenglish-Shorts\`
 - Style guide: `references/STYLE_BIBLE.md`
+- Starting code: `templates/short/`, the finished SFC English Short `alto-nivel-ingles`
+- Script and voice: skill `sfc-elevenlabs-guiones` (delivers `voz.mp3`)
+
+## Starting a New Short
+
+1. Copy `templates/short/` to `C:\SFCenglish-Shorts\<slug>\` and rename it in `package.json`. Add `voz.mp3` at the root and in `public/`.
+2. `node_modules` is a junction to `C:\SFCenglish-Shorts\empresas-internacionales\node_modules`. Never delete that project's `node_modules`: the other Shorts use it.
+3. It is a worked example, not a blank form. Keep the engine (`kit.ts`, `lensblur.ts`, `cardkit.tsx`, `world.ts`, `scripts/`, `audio/dsp.py`, `audio/instruments.py`) and rewrite the story: `SCRIPT.md`, `BRIEF.md`, `voice_data.py` turns and `MUTES`, `timeline.ts`, `sets.ts`, `acting.ts`, `Cards.tsx`, extra characters in `toon.ts` and the `events` of `audio/mix.py`.
+4. `voice.ts` and `words.json` are generated: `scripts/transcribe.py`, then `scripts/voice_data.py`.
+5. Check with `node node_modules/typescript/bin/tsc --noEmit` and stills (`node scripts/stills.mjs out/s_ 60,520 0.5`) before any full render.
+
+## Sound Identity
+
+Nothing is random and nothing is downloaded: `audio/mix.py` synthesizes music and effects from code with fixed seeds, so the same project always sounds the same.
+
+- **Never** use a march, whistling, fife or snare band: that is the sound of the original skill by Mr omi.
+- **SFC English sound:** warm pad, soft plucks, vibes and glockenspiel, light kick, well under the voice (about -14 LU, plus ducking).
+- **Avoid sameness between our own Shorts.** Earlier ones repeat the same two chord loops (F-Dm-Bb-C and C-Am-F-G) at 84-112 bpm. In every new Short change at least two of `BPM`, `KEY` and `PATTERN`, and preferably the chord loop too. Check the previous Short's `mix.py` first and write the choice in `SCRIPT.md`.
+- **Keep as brand signature:** the card pop, the teal chime for correct and the soft buzz for wrong.
+- **Match the mood:** interview = restrained; travel = bright; suspense or a secret = pad only; before a punchline = cut the music.
+- Effects follow the action on screen; do not add one to every card.
 
 ## Core Brand & Pedagogical Rules
 
