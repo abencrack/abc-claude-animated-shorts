@@ -8,15 +8,15 @@ description: Make a ~30-45 s vertical (9:16) educational English Short for hispa
 Vertical 9:16 educational Shorts (1080x1920 or 1440x2560, 30 fps, ~30-45 s) for **SFC English**, designed to teach practical English to Spanish-speaking learners with clean geometric editorial visuals inspired by _En Pocas Palabras – Kurzgesagt_.
 
 - Skill folder: `~/.claude/skills/sfc-english-short/`
-- Working projects: `C:\SFCenglish-Shorts\`
+- Working projects: `C:\SFCenglish-Videos\shorts\` (horizontal videos go in `C:\SFCenglish-Videos\horizontales\`)
 - Style guide: `references/STYLE_BIBLE.md`
 - Starting code: `templates/short/`, the finished SFC English Short `alto-nivel-ingles`
 - Script and voice: skill `sfc-elevenlabs-guiones` (delivers `voz.mp3`)
 
 ## Starting a New Short
 
-1. Copy `templates/short/` to `C:\SFCenglish-Shorts\<slug>\` and rename it in `package.json`. Add `voz.mp3` at the root and in `public/`.
-2. `node_modules` is a junction to `C:\SFCenglish-Shorts\empresas-internacionales\node_modules`. Never delete that project's `node_modules`: the other Shorts use it.
+1. Copy `templates/short/` to `C:\SFCenglish-Videos\shorts\<slug>\` and rename it in `package.json`. Add `voz.mp3` at the root and in `public/`.
+2. `node_modules` is a junction to `C:\SFCenglish-Videos\shorts\empresas-internacionales\node_modules`. Never delete that project's `node_modules`: the other Shorts use it.
 3. It is a worked example, not a blank form. Keep the engine (`kit.ts`, `lensblur.ts`, `cardkit.tsx`, `world.ts`, `scripts/`, `audio/dsp.py`, `audio/instruments.py`) and rewrite the story: `SCRIPT.md`, `BRIEF.md`, `voice_data.py` turns and `MUTES`, `timeline.ts`, `sets.ts`, `acting.ts`, `Cards.tsx`, extra characters in `toon.ts` and the `events` of `audio/mix.py`.
 4. `voice.ts` and `words.json` are generated: `scripts/transcribe.py`, then `scripts/voice_data.py`.
 5. Check with `node node_modules/typescript/bin/tsc --noEmit` and stills (`node scripts/stills.mjs out/s_ 60,520 0.5`) before any full render.
@@ -102,7 +102,21 @@ Nothing is random and nothing is downloaded: `audio/mix.py` synthesizes music an
    - On Windows, launch long renders as a detached PowerShell process (`Start-Process node ... -RedirectStandardOutput render.log`) so they do not silently abort, and wait for that process to finish before muxing.
    - Mux video and audio with `-map 0:v:0 -map 1:a:0` (Remotion outputs a silent audio track).
    - Run automated QA checks (black frames, white frames, frozen frames, audio pops, and loudness) and fix any issues found.
-10. **Deliver & clean up.** Share the final `.mp4` path and remove temporary Remotion bundle/profile folders once rendering is complete.
+10. **Deliver & clean up.** Share the final `.mp4` path and wait for the user's approval. Once approved, run the step in **Cleanup after approval**.
+
+## Cleanup after approval
+
+Required last step of every video, only once the user has said the **final video** is approved (delivering it, or approving the script or stills, is not enough). Approval covers this cleanup; no need to ask again.
+
+```
+python -X utf8 ~/.claude/skills/sfc-english-short/scripts/limpiar.py "C:/SFCenglish-Videos/shorts/<slug>"            # list only
+python -X utf8 ~/.claude/skills/sfc-english-short/scripts/limpiar.py "C:/SFCenglish-Videos/shorts/<slug>" --borrar   # delete
+```
+
+1. Run the list first and read it. If it shows anything that is not a cache, temporary file, QA review or test image, stop and ask.
+2. Run it with `--borrar`. **If another video or series is still in progress, add `--conservar-cache`** (to the list too): the Remotion cache is shared by all projects. It deletes the shared Remotion cache (it rebuilds itself; the next render is slower), `.bundle*`, `tmp`, `qa*`, `stills` and test images inside `out/`. It refuses to run without a final video or while a render is active: wait for the render, never stop it.
+3. It keeps videos, audio, code, `out/parts`, delivery folders and thumbnails. Images with an unknown name are kept and listed; mention them to the user. Never delete `out/` whole: the final video may exist only there.
+4. Tell the user how much space was freed.
 
 ## Look & Readability Targets
 
@@ -120,6 +134,6 @@ Nothing is random and nothing is downloaded: `audio/mix.py` synthesizes music an
 - **Camera clearance:** Props too close to the camera lens (~2 m or less) become huge cut-off blobs at frame edges; keep camera paths clear and cull blocking props.
 - **No static freezes:** Static holds can trigger frozen-frame flags in QA; always keep subtle motion active.
 - **Resolution scaling:** Scale all pixel-based shader/blur/outline parameters by `outputHeight / 1920`.
-- **Disk & temp paths:** Remotion bundles copy `public/` into temp folders and do not always clean them automatically. Point `REMOTION_TMP` / `TMP` (using forward slashes `/` in JS strings) to a drive with ample free space, and delete old bundle/profile folders after a project is finished.
+- **Disk & temp paths:** Remotion bundles copy `public/` into temp folders and do not always clean them automatically. Point `REMOTION_TMP` / `TMP` (using forward slashes `/` in JS strings) to a drive with ample free space, and clean up with **Cleanup after approval** once the video is approved.
 - **Clean TypeScript:** Never leave scratch `.ts` files inside `out/` (use `.txt` instead) so `tsc` does not break.
 - **Audio muxing:** Always pass `-map 0:v:0 -map 1:a:0` when muxing audio with the rendered video.
